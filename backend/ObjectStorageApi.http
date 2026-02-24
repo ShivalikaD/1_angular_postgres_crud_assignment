@@ -1,0 +1,6 @@
+@ObjectStorageApi_HostAddress = http://localhost:5039
+
+GET {{ObjectStorageApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

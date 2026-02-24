@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="header">
+    <h2>Object List</h2>
+    <button (click)="addNewObject()" class="btn-primary">Add New Object</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <div *ngIf="!loading && objects.length === 0" class="no-data">
+    No objects found. Click "Add New Object" to create one.
+  </div>
+
+  <table *ngIf="!loading && objects.length > 0" class="object-table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let object of objects">
+        <td class="image-cell">
+          <div class="image-preview" (click)="viewObject(object.id)" title="Click to view">
+            <img *ngIf="object.image_data" [src]="'data:image/jpeg;base64,' + object.image_data" [alt]="object.name">
+            <div *ngIf="!object.image_data" class="no-image-placeholder">
+              <span>No Image</span>
+            </div>
+          </div>
+        </td>
+        <td class="name-cell">{{ object.name }}</td>
+        <td class="category-cell">{{ object.category }}</td>
+        <td class="actions-cell">
+          <button (click)="editObject(object.id)" class="btn-edit">Edit</button>
+          <button (click)="deleteObject(object.id)" class="btn-delete">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

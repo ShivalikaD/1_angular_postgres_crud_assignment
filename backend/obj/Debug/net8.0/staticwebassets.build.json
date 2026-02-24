@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "KqhxOG6SKRZsxhGEIoa5XGGf976+gUChKZ4fiJRJSds=",
+  "Source": "ObjectStorageApi",
+  "BasePath": "_content/ObjectStorageApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
